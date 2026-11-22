@@ -159,8 +159,7 @@ void WaterTank_Worker::update_state()
         case tank_state::FILL:
             close_valve();
             pumpON();
-            if(time_in_state() <= 30000) // - we can add a sensor error warning if this happens!
-                return;
+            /*
             if(isFull())//sensor can turnOn - next iteration is off...
             {
                 if(delay_after_detection == 0)
@@ -171,8 +170,8 @@ void WaterTank_Worker::update_state()
                     delay_after_detection = 0;//reset delay counter
                     set_next_state(tank_state::READY, "top sensor: full");   
                 }
-            }//TIMEOUT
-            else if (time_in_state() >= FILL_TIMEOUT_MS )    
+            }//TIMEOUT*/
+            if (time_in_state() >= FILL_TIMEOUT_MS )    
                 set_next_state(tank_state::READY, "top sensor: full");
         
             break;
