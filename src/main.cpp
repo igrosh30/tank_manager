@@ -15,7 +15,8 @@ void loop()
     worker.update_com();
     #endif
 
-    worker.update_state();
+    //worker.update_state();
+    worker.open_valve();
 
     //Serial.print(worker.sensor_up_val);
     //worker.read_sensors();    
