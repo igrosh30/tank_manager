@@ -15,9 +15,9 @@ void loop()
     worker.update_com();
     #endif
 
-    //worker.update_state();
-    worker.open_valve();
-
+    worker.update_state();
+    
+    //worker.open_valve();
     //Serial.print(worker.sensor_up_val);
     //worker.read_sensors();    
     //worker.debug_console();//T3 p/P/v/V/s commands
