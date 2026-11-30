@@ -102,7 +102,10 @@ void WaterTank_Worker::update_state()
             break;
 
         case tank_state::READY:
-            pumpOFF();
+            if(time_in_state() >= DELLAY )
+            {
+                pumpOFF();
+            }
             close_valve();
             #ifdef DEBUG_SERIAL
             if (time_in_state()>= 10000)
